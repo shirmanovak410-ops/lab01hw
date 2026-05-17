@@ -184,17 +184,46 @@ $ find ~/boost_1_69_0/stage/lib -name "*.a" -exec cp {} ~/boost-libs/ \;
 10) Подсчитала, сколько дискового пространства занимает каждый файл:
 ```bash
 $ cd ~/boost-libs
-$ ls -lh *.a
--rw-rw-r-- 1 ksu ksu 149K мая 17 22:00 libboost_date_time.a
--rw-rw-r-- 1 ksu ksu 1,5K мая 17 22:00 libboost_exception.a
--rw-rw-r-- 1 ksu ksu 400K мая 17 22:00 libboost_filesystem.a
--rw-rw-r-- 1 ksu ksu 1,3K мая 17 22:00 libboost_system.a
+$ du -ah ~/boost-libs/*.a
+4,0K    /home/ksu/boost-libs/libboost_atomic.a
+232K    /home/ksu/boost-libs/libboost_chrono.a
+152K    /home/ksu/boost-libs/libboost_container.a
+20K     /home/ksu/boost-libs/libboost_context.a
+320K    /home/ksu/boost-libs/libboost_contract.a
+152K    /home/ksu/boost-libs/libboost_date_time.a
+4,0K    /home/ksu/boost-libs/libboost_exception.a
+232K    /home/ksu/boost-libs/libboost_fiber.a
+400K    /home/ksu/boost-libs/libboost_filesystem.a
+824K    /home/ksu/boost-libs/libboost_graph.a
+164K    /home/ksu/boost-libs/libboost_iostreams.a
+2,0M    /home/ksu/boost-libs/libboost_locale.a
+208K    /home/ksu/boost-libs/libboost_prg_exec_monitor.a
+1,5M    /home/ksu/boost-libs/libboost_program_options.a
+80K     /home/ksu/boost-libs/libboost_random.a
+2,7M    /home/ksu/boost-libs/libboost_regex.a
+1,2M    /home/ksu/boost-libs/libboost_serialization.a
+36K     /home/ksu/boost-libs/libboost_stacktrace_addr2line.a
+20K     /home/ksu/boost-libs/libboost_stacktrace_backtrace.a
+16K     /home/ksu/boost-libs/libboost_stacktrace_basic.a
+4,0K    /home/ksu/boost-libs/libboost_stacktrace_noop.a
+4,0K    /home/ksu/boost-libs/libboost_system.a
+2,2M    /home/ksu/boost-libs/libboost_test_exec_monitor.a
+52K     /home/ksu/boost-libs/libboost_timer.a
+2,2M    /home/ksu/boost-libs/libboost_unit_test_framework.a
+4,5M    /home/ksu/boost-libs/libboost_wave.a
+776K    /home/ksu/boost-libs/libboost_wserialization.a
 ```
 11) Найдены топ-10 самых "тяжёлых" файлов:
 ```bash
-$ ls -lhS *.a | head -10
--rw-rw-r-- 1 ksu ksu 400K мая 17 22:00 libboost_filesystem.a
--rw-rw-r-- 1 ksu ksu 149K мая 17 22:00 libboost_date_time.a
--rw-rw-r-- 1 ksu ksu 1,5K мая 17 22:00 libboost_exception.a
--rw-rw-r-- 1 ksu ksu 1,3K мая 17 22:00 libboost_system.a
+$  du -ah ~/boost-libs/*.a | sort -rh | head -10
+4,5M    /home/ksu/boost-libs/libboost_wave.a
+2,7M    /home/ksu/boost-libs/libboost_regex.a
+2,2M    /home/ksu/boost-libs/libboost_unit_test_framework.a
+2,2M    /home/ksu/boost-libs/libboost_test_exec_monitor.a
+2,0M    /home/ksu/boost-libs/libboost_locale.a
+1,5M    /home/ksu/boost-libs/libboost_program_options.a
+1,2M    /home/ksu/boost-libs/libboost_serialization.a
+824K    /home/ksu/boost-libs/libboost_graph.a
+776K    /home/ksu/boost-libs/libboost_wserialization.a
+400K    /home/ksu/boost-libs/libboost_filesystem.a
 ```
